@@ -5,18 +5,35 @@
 #
 # In aaPanel: set site root to that out/ folder. No PM2. No reverse proxy to Node.
 
+# One canonical origin for Google: plain http (and www, if you add a DNS record for it)
+# must 301 to https://goquickapp.com.ng instead of serving duplicate pages.
 server {
     listen 80;
-    listen 443 ssl http2;
     server_name goquickapp.com.ng www.goquickapp.com.ng;
+    return 301 https://goquickapp.com.ng$request_uri;
+}
+
+# Only needed once www.goquickapp.com.ng has a DNS record and an SSL certificate.
+# server {
+#     listen 443 ssl http2;
+#     server_name www.goquickapp.com.ng;
+#     return 301 https://goquickapp.com.ng$request_uri;
+# }
+
+server {
+    listen 443 ssl http2;
+    server_name goquickapp.com.ng;
 
     # aaPanel will manage ssl_certificate lines when you enable Let's Encrypt
 
     root /www/wwwroot/goquick/landing/out;
     index index.html;
 
+    # Unknown URLs must return a real 404, not the homepage with 200 (Google treats that as a soft 404).
+    error_page 404 /404.html;
+
     location / {
-        try_files $uri $uri/ $uri/index.html /index.html;
+        try_files $uri $uri/ $uri/index.html =404;
     }
 
     # Optional: long cache for hashed assets under _next/static

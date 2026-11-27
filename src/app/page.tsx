@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Home2Banners } from "@/components/Home2Banners";
 import { Home2Footer } from "@/components/Home2Footer";
 import { Home2Cta } from "@/components/Home2Cta";
 import { Home2Customize } from "@/components/Home2Customize";
@@ -52,6 +53,7 @@ export default function Home() {
         <Home2Hero />
       </section>
 
+      <Home2Banners />
       <Home2Customize />
       <Home2HowItWorks />
       <Home2ForRunners />

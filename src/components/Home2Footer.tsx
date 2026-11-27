@@ -12,14 +12,12 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 
 const quickLinks = [
-  { label: "Pricing", href: "/pricing" },
   { label: "For Runners", href: "/runners" },
-  { label: "FAQ", href: "/faq" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
   { label: "Careers", href: "/careers" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Developer Docs", href: "/developers" },
 ];
 
 const legalLinks = [
