@@ -14,6 +14,7 @@ import { siteConfig } from "@/lib/site";
 const quickLinks = [
   { label: "For Runners", href: "/runners" },
   { label: "Services", href: "/services" },
+  { label: "Track errand", href: "/track" },
   { label: "About", href: "/about" },
   { label: "Careers", href: "/careers" },
   { label: "Blog", href: "/blog" },
@@ -83,7 +84,7 @@ export function Home2Footer() {
             </p>
             <Image
               src="/trust.png"
-              alt="GoQuick — Best Errand Platform"
+              alt="GoQuick Best Errand Platform"
               width={220}
               height={220}
               className="h-24 w-auto object-contain sm:h-28"

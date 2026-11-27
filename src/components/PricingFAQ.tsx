@@ -27,7 +27,7 @@ export const PRICING_FAQS = [
   {
     question: "Does GoQuick take a cut from runners?",
     answer:
-      "Yes — a small service fee helps cover verification, support, and platform operations. Runners still keep most of what they earn on every completed errand.",
+      "Yes. A small service fee helps cover verification, support, and platform operations. Runners still keep most of what they earn on every completed errand.",
   },
   {
     question: "Can I get a refund if an errand isn’t completed?",

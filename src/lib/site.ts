@@ -22,7 +22,7 @@ export const siteConfig = {
   siteUrl: normalizeSiteUrl(
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || fallbackSiteUrl,
   ),
-  /** Buyer web app — requesters use this instead of the mobile store. */
+  /** Buyer web app: requesters use this instead of the mobile store. */
   webAppUrl: normalizeSiteUrl(
     process.env.NEXT_PUBLIC_WEB_APP_URL?.trim() || fallbackWebAppUrl,
   ),

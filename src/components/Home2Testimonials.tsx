@@ -8,7 +8,7 @@ const testimonials = [
   },
   {
     quote:
-      "I pick jobs around me when I have time. Extra cash without a 9-to-5 — bills don’t wait and neither do I.",
+      "I pick jobs around me when I have time. Extra cash without a 9-to-5. Bills don’t wait and neither do I.",
     name: "Ibrahim M.",
     city: "Lagos",
     role: "Runner",
@@ -22,7 +22,7 @@ const testimonials = [
   },
   {
     quote:
-      "Food drop, pickup, queue — I take what fits my day. Most flexible way I’ve earned in Lagos.",
+      "Food drop, pickup, queue: I take what fits my day. Most flexible way I’ve earned in Lagos.",
     name: "Blessing K.",
     city: "Lagos",
     role: "Runner",

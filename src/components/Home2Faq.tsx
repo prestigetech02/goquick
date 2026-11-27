@@ -3,7 +3,7 @@ export const HOME2_FAQS = [
     n: "01",
     question: "What kind of errands can I get done?",
     answer:
-      "Grocery runs, pickups, drop-offs, queues, pharmacy, food — the everyday stuff you don’t have time for. Create it, a runner nearby takes it.",
+      "Grocery runs, pickups, drop-offs, queues, pharmacy, food: the everyday stuff you don’t have time for. Create it, a runner nearby takes it.",
   },
   {
     n: "02",

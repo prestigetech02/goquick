@@ -55,6 +55,7 @@ body {
   position: relative;
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   padding: 0.7rem 0.15rem;
   color: #0d2412;
   font-family: var(--font-montserrat);
@@ -248,7 +249,7 @@ body {
   }
 }
 
-/* Uniform page/section shell — equal left/right gutters */
+/* Uniform page/section shell: equal left/right gutters */
 .site-container {
   box-sizing: border-box;
   width: 100%;

@@ -20,6 +20,7 @@ const navItems: readonly NavItem[] = [
     ],
   },
   { label: "Services", href: "/services" },
+  { label: "Track errand", href: "/track" },
   { label: "Runners", href: "/runners" },
   { label: "Contact Us", href: "/contact" },
 ];
@@ -71,16 +72,6 @@ function DropdownCircle() {
   );
 }
 
-function NigeriaFlag() {
-  return (
-    <svg viewBox="0 0 9 6" className="h-3 w-4 rounded-[2px]" aria-hidden>
-      <rect width="3" height="6" fill="#008751" />
-      <rect x="3" width="3" height="6" fill="#fff" />
-      <rect x="6" width="3" height="6" fill="#008751" />
-    </svg>
-  );
-}
-
 function isActive(pathname: string, href: string) {
   if (href.includes("#")) return false;
   if (href === "/") return pathname === "/" || pathname === "";
@@ -113,11 +104,11 @@ export function Home2Header() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
       <div
-        className={`pointer-events-auto mx-auto max-w-5xl rounded-full border-[2.5px] border-[#0d2412] bg-white font-montserrat shadow-[4px_4px_0_#dbab29] ${
+        className={`pointer-events-auto mx-auto max-w-7xl rounded-full border-[2.5px] border-[#0d2412] bg-white font-montserrat shadow-[4px_4px_0_#dbab29] ${
           scrolled ? "shadow-[5px_6px_0_#dbab29]" : ""
         }`}
       >
-        <div className="relative flex items-center justify-between gap-3 px-4 py-2 sm:px-5 sm:py-2.5">
+        <div className="relative flex items-center justify-between gap-3 px-4 py-2 sm:px-5 sm:py-2.5 lg:px-6">
           <Link href="/" className="flex shrink-0 items-center" aria-label={`${siteConfig.name} home`}>
             <Image
               src="/logo.png"
@@ -129,7 +120,7 @@ export function Home2Header() {
             />
           </Link>
 
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 lg:flex" aria-label="Main">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 whitespace-nowrap lg:flex" aria-label="Main">
             {navItems.map((item) => {
               if (isDropdown(item)) {
                 const current = isCompanyActive(pathname, item.children);
@@ -179,13 +170,6 @@ export function Home2Header() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <span
-              className="home2-street-tag hidden gap-1.5 bg-[#e8f4ea] text-[#0d2412] sm:inline-flex"
-              aria-label="Country: Nigeria"
-            >
-              <NigeriaFlag />
-              NG
-            </span>
             <a
               href={webAppLinks.requestErrand()}
               className="home2-create-cta hidden items-center gap-1.5 rounded-full bg-[#1b5c2a] px-4 py-2 font-montserrat text-sm font-extrabold text-[#e8f4ea] md:inline-flex"
@@ -217,7 +201,7 @@ export function Home2Header() {
       </div>
 
       {menuOpen ? (
-        <div className="pointer-events-auto mx-auto mt-3 max-w-5xl rounded-[1.75rem] border-[2.5px] border-[#0d2412] bg-white px-4 py-4 font-montserrat shadow-[4px_4px_0_#dbab29] lg:hidden">
+        <div className="pointer-events-auto mx-auto mt-3 max-w-7xl rounded-[1.75rem] border-[2.5px] border-[#0d2412] bg-white px-4 py-4 font-montserrat shadow-[4px_4px_0_#dbab29] lg:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             {navItems.map((item) => {
               if (isDropdown(item)) {

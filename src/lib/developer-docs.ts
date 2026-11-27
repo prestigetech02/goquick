@@ -33,6 +33,7 @@ export const DOC_NAV: DocNavItem[] = [
   { slug: "endpoints", title: "Endpoints", group: "API reference" },
   { slug: "job-object", title: "Job object", group: "API reference" },
   { slug: "webhooks", title: "Webhooks", group: "API reference" },
+  { slug: "status-sync", title: "Status sync", group: "API reference" },
   { slug: "idempotency", title: "Idempotency", group: "API reference" },
   { slug: "errors", title: "Errors", group: "API reference" },
   { slug: "security", title: "Security", group: "Support" },
@@ -57,8 +58,9 @@ export const DOC_SECTIONS: DocSection[] = [
           ["Health", "GET /partner/ping"],
           ["Create job", "POST /partner/jobs"],
           ["Get / list jobs", "GET /partner/jobs/{id}, GET /partner/jobs"],
+          ["Track job", "GET /partner/track/{tracking_id}"],
           ["Cancel job", "POST /partner/jobs/{id}/cancel"],
-          ["Status updates", "Signed webhooks to your HTTPS URL"],
+          ["Status updates", "Signed webhooks (primary) + GET job/track (reconcile)"],
         ],
       },
       {
@@ -81,13 +83,13 @@ export const DOC_SECTIONS: DocSection[] = [
         items: [
           "Register / own a GoQuick Business (active organization).",
           "Ask GoQuick ops to enable Partner API on your organization.",
-          `In the requester web (${webApp}): Profile → Partner API — create an API key (copy once), set webhook URL, and copy the signing secret (once).`,
+          `In the requester web (${webApp}): Profile → Partner API. Create an API key (copy once), set webhook URL, and copy the signing secret (once).`,
           "Or have ops mint keys / configure webhook from Admin → Organizations Mgt.",
         ],
       },
       {
         type: "p",
-        text: "Keys and webhooks appear on both sides (owner + admin). Owners cannot turn Partner API on themselves — that stays an admin gate.",
+        text: "Keys and webhooks appear on both sides (owner + admin). Owners cannot turn Partner API on themselves; that stays an admin gate.",
       },
       {
         type: "ul",
@@ -119,7 +121,7 @@ export const DOC_SECTIONS: DocSection[] = [
           ["gq_live_", "Production (live wallet + real fulfillment)"],
           [
             "gq_test_",
-            "Sandbox — virtual wallet, paper escrow, never hits live float; jobs tagged is_sandbox",
+            "Sandbox: virtual wallet, paper escrow, never hits live float; jobs tagged is_sandbox",
           ],
         ],
       },
@@ -247,6 +249,12 @@ export const DOC_SECTIONS: DocSection[] = [
       },
       {
         type: "endpoint",
+        method: "GET",
+        path: "/partner/track/{tracking_id}",
+        note: "Fetch current job state by GQTRK_… tracking id (org-scoped, API key required)",
+      },
+      {
+        type: "endpoint",
         method: "POST",
         path: "/partner/jobs/{id}/cancel",
         note: "Cancel when still allowed. Optional body: { \"reason\": \"…\" }",
@@ -268,7 +276,7 @@ export const DOC_SECTIONS: DocSection[] = [
     blocks: [
       {
         type: "p",
-        text: "Partners see a stable DTO — not the full internal errand dump. Status strings match GoQuick errand statuses (searching, accepted, on_my_way, arrived, in_progress, completed, cancelled, …). Runner includes name + phone for B2B coordination after assign. tracking_url is null until a public tracking page ships.",
+        text: "You receive a stable job DTO, not the full internal errand dump. Status strings match GoQuick errand statuses (searching, accepted, on_my_way, arrived, in_progress, completed, cancelled, …). After assign, runner includes name + phone for coordination. tracking_id and tracking_url are set when the job is created so you can share live tracking with your customer.",
       },
       {
         type: "code",
@@ -281,7 +289,7 @@ export const DOC_SECTIONS: DocSection[] = [
   "fulfillment_mode": "managed",
   "category": "pickup",
   "title": "Branch to customer delivery",
-  "description": "Fragile — keep upright",
+  "description": "Fragile: keep upright",
   "organization_id": 12,
   "organization_location_id": null,
   "pickup": {
@@ -321,6 +329,10 @@ export const DOC_SECTIONS: DocSection[] = [
     title: "Webhooks",
     description: "Receive signed job events at your HTTPS endpoint.",
     blocks: [
+      {
+        type: "p",
+        text: "Webhooks are the primary way you learn that a job moved forward. Configure your HTTPS URL and signing secret under Profile → Partner API, then handle the events below. For the full sync pattern (webhooks + polling), see Status sync.",
+      },
       {
         type: "table",
         headers: ["Event", "When"],
@@ -371,7 +383,7 @@ X-GoQuick-Delivery: evt_…`,
       },
       {
         type: "p",
-        text: "Verify signature (Node.js) — use the raw request body, not a re-serialized JSON object:",
+        text: "Verify signature (Node.js). Use the raw request body, not a re-serialized JSON object:",
       },
       {
         type: "code",
@@ -442,6 +454,90 @@ app.post("/webhooks/goquick", (req, res) => {
     ],
   },
   {
+    slug: "status-sync",
+    title: "Status sync",
+    description:
+      "Keep your order UI in sync with GoQuick: webhooks first, then poll when you need to reconcile.",
+    blocks: [
+      {
+        type: "p",
+        text: "GoQuick is the source of truth for fulfillment status. You do not call a special “trigger” endpoint to invent a status change. When a runner accepts, moves, completes, or a job is cancelled, GoQuick updates the job and notifies you.",
+      },
+      {
+        type: "p",
+        text: "Recommended pattern for your integration:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Primary: receive signed webhooks (job.assigned, job.status_changed, job.completed, job.cancelled) and update your order from data.job.status (and from_status / to_status).",
+          "Reconcile: if a webhook may have been missed, or when a user opens an order detail screen, call GET /partner/jobs/{id}, GET /partner/jobs?external_id={your_id}, or GET /partner/track/{tracking_id}.",
+          "Customer link: share tracking_id / tracking_url from the create response so buyers can open the public track page. That page is for your customer; do not treat it as your only system-of-record sync.",
+        ],
+      },
+      {
+        type: "table",
+        headers: ["Channel", "Who uses it", "What you should do"],
+        rows: [
+          [
+            "Webhooks → your HTTPS URL",
+            "Your backend",
+            "Verify X-GoQuick-Signature, upsert order status from the job payload, respond 2xx quickly",
+          ],
+          [
+            "GET /partner/jobs/{id}",
+            "Your backend",
+            "Fetch current status by GoQuick job id",
+          ],
+          [
+            "GET /partner/jobs?external_id=…",
+            "Your backend",
+            "Fetch by your own order / shipment reference",
+          ],
+          [
+            "GET /partner/track/{tracking_id}",
+            "Your backend",
+            "Fetch by GQTRK_… when you store the tracking id",
+          ],
+          [
+            "Public track page / GET /api/v1/track/{id}",
+            "Your end customer",
+            "Optional UX link only; limited payload, no API key",
+          ],
+        ],
+      },
+      {
+        type: "callout",
+        text: "Configure an active webhook URL and signing secret before going live. Without webhooks, poll GET job/track so your order screens stay accurate.",
+      },
+      {
+        type: "p",
+        text: "Typical customer-facing progress (you may map job.status into your own labels):",
+      },
+      {
+        type: "table",
+        headers: ["Your label (example)", "GoQuick status values"],
+        rows: [
+          ["Order received", "searching, pending"],
+          ["Runner assigned", "accepted"],
+          ["On the way", "on_my_way"],
+          ["Picked up", "arrived, in_progress, waiting_for_buyer"],
+          ["Delivered", "completed"],
+          ["Cancelled / failed", "cancelled, cancelled_by_buyer, cancelled_by_runner, failed"],
+        ],
+      },
+      {
+        type: "ul",
+        items: [
+          "Deduplicate webhook deliveries with event_id",
+          "Prefer webhook updates for live UX; use GET as a safety net, not as your only channel if volume is high",
+          "Always verify webhook signatures; reject skewed timestamps",
+          "Store external_id and tracking_id on create so both webhook and poll paths can find the same order",
+        ],
+      },
+    ],
+  },
+  {
     slug: "idempotency",
     title: "Idempotency",
     description: "Avoid double creates and double charges when retries happen.",
@@ -505,7 +601,7 @@ app.post("/webhooks/goquick", (req, res) => {
       {
         type: "ul",
         items: [
-          "Store API keys and webhook secrets in a secrets manager — never in mobile apps or public repos",
+          "Store API keys and webhook secrets in a secrets manager, never in mobile apps or public repos",
           "Rotate keys/secrets if leaked; revoke old keys in Profile → Partner API",
           "Verify webhook signatures and reject skewed timestamps",
           "Use HTTPS webhook URLs (local GoQuick envs may allow http://127.0.0.1 or http://localhost only)",

@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { blogImageSrc, fetchBlogPost, fetchBlogSidebar, fetchPrebuiltSlugs } from "@/lib/blog";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-// Required for "output: export" — must be exported and return at least one param set (Next.js 16).
+// Required for "output: export": must be exported and return at least one param set (Next.js 16).
 // Posts published after the build are served client-side by /blog/read/.
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const slugs = await fetchPrebuiltSlugs({ cache: "no-store" });
