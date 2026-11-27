@@ -137,13 +137,16 @@ export function buildTrackTimeline(track: PublicTrackPayload): TrackTimelineStep
 
   if (isTerminalStatus(track.status)) {
     const reached = provenReachedIndex(track);
-    const steps: TrackTimelineStep[] = HAPPY_PATH.map((step, index) => ({
-      id: step.id,
-      label: step.label,
-      detail: step.detail,
-      at: index <= reached ? times[index] : null,
-      state: index <= reached ? "done" : "skipped",
-    })).filter((step) => step.state === "done");
+    const steps: TrackTimelineStep[] = HAPPY_PATH.map((step, index): TrackTimelineStep => {
+      const state: TrackTimelineState = index <= reached ? "done" : "skipped";
+      return {
+        id: step.id,
+        label: step.label,
+        detail: step.detail,
+        at: index <= reached ? times[index] : null,
+        state,
+      };
+    }).filter((step) => step.state === "done");
 
     const terminal = terminalMeta(track.status);
     steps.push({
