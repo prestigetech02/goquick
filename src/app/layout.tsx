@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: `Errand Service in Lagos | ${siteConfig.name}`,
     description: siteConfig.description,
     images: [
-      { url: "/logo.png", width: 1200, height: 630, alt: siteConfig.name },
+      { url: "/xmaslogo.png", width: 1200, height: 630, alt: siteConfig.name },
     ],
   },
   twitter: {
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: `Errand Service in Lagos | ${siteConfig.name}`,
     description: siteConfig.description,
     creator: siteConfig.social.twitterHandle,
-    images: ["/logo.png"],
+    images: ["/xmaslogo.png"],
   },
   robots: isIndexableProduction
     ? {

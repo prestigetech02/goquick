@@ -72,7 +72,7 @@ export function Home2Footer() {
           <div className="space-y-4 sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block" aria-label={`${siteConfig.name} home`}>
               <Image
-                src="/logo.png"
+                src="/xmaslogo.png"
                 alt={siteConfig.name}
                 width={120}
                 height={40}

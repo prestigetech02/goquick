@@ -111,7 +111,7 @@ export function Home2Header() {
         <div className="relative flex items-center justify-between gap-3 px-4 py-2 sm:px-5 sm:py-2.5 lg:px-6">
           <Link href="/" className="flex shrink-0 items-center" aria-label={`${siteConfig.name} home`}>
             <Image
-              src="/logo.png"
+              src="/xmaslogo.png"
               alt={siteConfig.name}
               width={140}
               height={40}

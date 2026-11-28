@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }: Props) {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.siteUrl,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png") },
+      logo: { "@type": "ImageObject", url: absoluteUrl("/xmaslogo.png") },
     },
   };
 

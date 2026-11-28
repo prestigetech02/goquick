@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 
-const OG_IMAGE = "/logo.png";
+const OG_IMAGE = "/xmaslogo.png";
 
 export function absoluteUrl(path = "/"): string {
   const base = siteConfig.siteUrl.replace(/\/$/, "");
@@ -77,7 +77,7 @@ export function organizationJsonLd() {
     name: siteConfig.name,
     url,
     description: siteConfig.description,
-    logo: absoluteUrl("/logo.png"),
+    logo: absoluteUrl("/xmaslogo.png"),
     image: absoluteUrl(OG_IMAGE),
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.phone,
@@ -101,7 +101,7 @@ export function localBusinessJsonLd() {
     url,
     description: siteConfig.description,
     image: absoluteUrl(OG_IMAGE),
-    logo: absoluteUrl("/logo.png"),
+    logo: absoluteUrl("/xmaslogo.png"),
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.phone,
     priceRange: "$$",
