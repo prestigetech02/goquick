@@ -24,6 +24,8 @@ const quickLinks = [
 const legalLinks = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
+  { label: "Community Guidelines", href: "/community-guidelines" },
+  { label: "Trust & Safety", href: "/trust-safety" },
   { label: "Cookies Policy", href: "/cookies" },
   { label: "Delete Account", href: "/account-deletion" },
 ];
@@ -134,20 +136,19 @@ export function Home2Footer() {
         </div>
 
         <div className="mt-10 border-t-[2.5px] border-[#0d2412] pt-6">
-          <p className="text-center font-montserrat text-sm font-semibold text-[#0d2412]/60">
-            © {year} {siteConfig.name}. All rights reserved.
-            <span className="mx-2 text-[#0d2412]/30" aria-hidden>
-              ·
-            </span>
-            Developed and managed by{" "}
+          <p className="text-center font-montserrat text-sm font-semibold italic text-[#0d2412]/60">
+            © {year} {siteConfig.name}
+            <sup className="ml-0.5 text-[0.65em] not-italic">®</sup> is a service owned and
+            operated by{" "}
             <a
               href="https://techyx360.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#0d2412]/80 underline-offset-2 transition hover:text-[#1b5c2a] hover:underline"
             >
-              TechyX360
+              TechyX360 Technologies Ltd
             </a>
+            .
           </p>
         </div>
       </div>

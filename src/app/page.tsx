@@ -8,6 +8,7 @@ import { Home2Header } from "@/components/Home2Header";
 import { Home2Hero } from "@/components/Home2Hero";
 import { HOME2_FAQS, Home2Faq } from "@/components/Home2Faq";
 import { Home2ForRunners } from "@/components/Home2ForRunners";
+import { Home2Stats } from "@/components/Home2Stats";
 import { Home2Testimonials } from "@/components/Home2Testimonials";
 import { Home2HowItWorks } from "@/components/Home2HowItWorks";
 import { JsonLd } from "@/components/JsonLd";
@@ -53,6 +54,7 @@ export default function Home() {
         <Home2Hero />
       </section>
 
+      <Home2Stats />
       <Home2Banners />
       <Home2Customize />
       <Home2HowItWorks />
